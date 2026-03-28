@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💩 Говно Бегемота — Официальный Магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --glass: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.13);
+    --glass-hover: rgba(255,255,255,0.13);
+    --accent: #8b5cf6;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --text: #f0f0f5;
+    --muted: rgba(255,255,255,0.45);
+    --radius: 24px;
+    --shadow: 0 8px 40px rgba(0,0,0,0.5);
+    --poop: #7c4a1e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139,92,246,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6,182,212,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 60% 30%, rgba(124,74,30,0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating emojis bg */
+  .floaties {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floaty {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.07;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.07; }
+    90%  { opacity: 0.07; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 24px 32px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--poop), #a0522d);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 24px rgba(124,74,30,0.5);
+  }
+  .logo-text {
+    line-height: 1.1;
+  }
+  .logo-text strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #c8a26e, #fff 60%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo-text span {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .cart-btn {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 10px 20px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .cart-btn:hover {
+    background: var(--glass-hover);
+    transform: scale(1.04);
+  }
+  .cart-badge {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    font-weight: 900;
+    min-width: 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 56px 24px 40px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    color: #a78bfa;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 20%, #c8a26e 55%, #8b5cf6 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  /* MEME TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    background: rgba(124,74,30,0.1);
+    border-top: 1px solid rgba(124,74,30,0.2);
+    border-bottom: 1px solid rgba(124,74,30,0.2);
+    padding: 10px 0;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 40px;
+  }
+  .ticker {
+    display: flex;
+    gap: 48px;
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .ticker span {
+    font-size: 0.82rem;
+    color: #c8a26e;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PRODUCTS GRID */
+  .section-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 5;
+    padding: 0 24px;
+  }
+  .section-title span { color: var(--accent); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 24px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* CARD — iOS 26 liquid glass */
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(.34,1.56,.64,1), box-shadow 0.28s;
+    cursor: pointer;
+    position: relative;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.18);
+  }
+
+  .card-emoji {
+    font-size: 4.5rem;
+    text-align: center;
+    padding: 28px 20px 12px;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4));
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-body {
+    padding: 0 20px 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .card-meme {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 6px 10px;
+    border-left: 2px solid var(--accent);
+  }
+  .card-name {
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .price {
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #c8a26e, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .buy-btn {
+    background: linear-gradient(135deg, var(--accent), #6d28d9);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 20px rgba(139,92,246,0.4);
+    white-space: nowrap;
+  }
+  .buy-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(139,92,246,0.6);
+  }
+  .buy-btn:active {
+    transform: scale(0.96);
+  }
+  .buy-btn.added {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 20px rgba(16,185,129,0.4);
+  }
+
+  /* MEME BLOCK */
+  .meme-section {
+    padding: 0 24px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+  }
+  .memes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .meme-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .meme-card:hover { transform: scale(1.02); }
+  .meme-big { font-size: 3.5rem; margin-bottom: 12px; }
+  .meme-text { font-size: 0.9rem; color: var(--text); font-weight: 700; line-height: 1.4; }
+  .meme-sub { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+
+  /* TOAST */
+  .toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .toast {
+    background: rgba(30,30,40,0.92);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    animation: toastIn 0.4s cubic-bezier(.34,1.56,.64,1) forwards;
+    display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.8); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .toast.out {
+    animation: toastOut 0.3s ease forwards;
+  }
+  @keyframes toastOut {
+    to { opacity: 0; transform: translateY(10px) scale(0.9); }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: rgba(18,18,28,0.96);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 36px;
+    max-width: 420px;
+    width: 90%;
+    backdrop-filter: blur(40px);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    animation: modalIn 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.8) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .modal p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px; }
+  .modal-items { margin-bottom: 20px; }
+  .modal-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.88rem;
+  }
+  .modal-item:last-child { border-bottom: none; }
+  .modal-total {
+    display: flex; justify-content: space-between;
+    font-size: 1.1rem; font-weight: 900;
+    margin: 12px 0 24px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .modal-total .price { font-size: 1.3rem; }
+  .modal-btns { display: flex; gap: 12px; }
+  .btn-cancel {
+    flex: 1;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-cancel:hover { background: var(--glass-hover); }
+  .btn-checkout {
+    flex: 2;
+    background: linear-gradient(135deg, var(--accent), #6d28d9);
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem; font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(139,92,246,0.4);
+  }
+  .btn-checkout:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(139,92,246,0.6); }
+
+  /* SUCCESS */
+  .success-modal {
+    text-align: center;
+  }
+  .success-emoji { font-size: 5rem; margin-bottom: 16px; animation: bounce 0.6s ease; }
+  @keyframes bounce {
+    0%   { transform: scale(0); }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .success-modal h2 { font-size: 1.6rem; margin-bottom: 10px; }
+  .success-modal p { margin-bottom: 24px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 5;
+    line-height: 1.8;
+  }
+  footer .footer-emoji { font-size: 1.5rem; margin-bottom: 8px; }
+
+  /* STARS rating */
+  .stars { color: var(--accent3); font-size: 0.75rem; margin-bottom: 6px; }
+
+  /* Shine on hover */
+  .card:hover .card-emoji {
+    animation: wiggle 0.5s ease;
+  }
+  @keyframes wiggle {
+    0%  { transform: rotate(0); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+    100%{ transform: rotate(0) scale(1); }
+  }
+
+  /* empty cart note */
+  .empty-note {
+    text-align:center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 16px 0;
+  }
+
+  @media (max-width: 540px) {
+    header { padding: 16px 16px 0; }
+    .grid, .meme-section { padding: 0 12px 32px; }
+    .hero h1 { font-size: 2.2rem; }
+    .modal { padding: 24px 20px; }
+    .modal-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background poop -->
+<div class="floaties" id="floaties"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">💩</div>
+    <div class="logo-text">
+      <strong>ГовноМаркет</strong>
+      <span>официальный бегемот-шоп</span>
+    </div>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Корзина <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✨ Сертифицировано бегемотом</div>
+  <h1>Настоящее говно<br>бегемота 💩</h1>
+  <p>Эксклюзивный ассортимент. Свежая поставка каждый понедельник. Доставка по всей России и бывшему СССР.</p>
+</div>
+
+<!-- MEME TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section-title">🛍️ Каталог <span>товаров</span></div>
+
+<div class="grid" id="grid"></div>
+
+<!-- MEMES SECTION -->
+<div class="meme-section">
+  <div class="section-title">😂 Мемы <span>от покупателей</span></div>
+  <div class="memes-grid" id="memesGrid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-emoji">🦛</div>
+  © 2025 ГовноМаркет — ООО «Бегемот и Партнёры»<br>
+  Все права защищены. Бегемот не несёт ответственности за ваши покупки.<br>
+  ОГРН 1234567890 | г. Найроби, ул. Говняная, д. 1, офис 💩
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal" id="cartContent"></div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal success-modal">
+    <div class="success-emoji">🦛</div>
+    <h2>Бегемот доволен!</h2>
+    <p id="successText">Ваш заказ принят! Свежее говно уже упаковывается в эко-коробку с ароматом ванили. Доставка 3–5 рабочих бегемотов.</p>
+    <button class="btn-checkout" onclick="closeSuccess()" style="width:100%">Отлично, жду! 🎉</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 1,
+    emoji: '💩',
+    name: 'Классическое Говно Бегемота',
+    desc: 'Оригинальный продукт. Ничего лишнего — только чистое, натуральное говно бегемота из дикой природы Кении.',
+    price: 100,
+    stars: 5,
+    meme: '«Когда нашёл говно своей мечты»',
+  },
+  {
+    id: 2,
+    emoji: '✨💩✨',
+    name: 'Говно Бегемота Premium',
+    desc: 'Отборное говно от молодых VIP-бегемотов. Упаковано в хрустальный флакон с золотой крышкой.',
+    price: 399,
+    stars: 5,
+    meme: '«Богатые тоже... покупают говно»',
+  },
+  {
+    id: 3,
+    emoji: '🫙💩',
+    name: 'Говно в Банке (с крышкой)',
+    desc: 'Герметичная банка из стекла. Не протечёт. Идеально для коллекционеров и ценителей прекрасного.',
+    price: 250,
+    stars: 4,
+    meme: '«Когда надо сохранить момент»',
+  },
+  {
+    id: 4,
+    emoji: '🎁💩',
+    name: 'Подарочный Набор «Всё включено»',
+    desc: 'Три вида говна в красивой коробке. Отличный подарок на день рождения, свадьбу и Новый год.',
+    price: 750,
+    stars: 5,
+    meme: '«Лучший подарок — который не ожидали»',
+  },
+  {
+    id: 5,
+    emoji: '👑💩',
+    name: 'Говно Бегемота ULTRA BLACK',
+    desc: 'Коллекционное издание. Лимитированная серия. 100г настоящего говна от вожака стада. Сертификат подлинности.',
+    price: 1000,
+    stars: 5,
+    meme: '«Когда решил инвестировать в говно — и не прогадал»',
+  }
+];
+
+const memes = [
+  {
+    emoji: '🦛💨',
+    text: 'Бегемот с утра: производство запущено',
+    sub: '😂 5.2к лайков'
+  },
+  {
+    emoji: '💩📦',
+    text: 'Ваш заказ отправлен. Отслеживайте говно по трек-номеру.',
+    sub: '🔥 8.7к лайков'
+  },
+  {
+    emoji: '🧠💡',
+    text: 'Учёные: никогда не инвестируйте в говно\nЯ: держи мой диплом',
+    sub: '💀 12к лайков'
+  },
+  {
+    emoji: '🎓💩',
+    text: 'Диссертация: «Говно бегемота как средство накопления капитала»',
+    sub: '🏆 3.1к лайков'
+  },
+  {
+    emoji: '📊📈',
+    text: 'Говно бегемота: +420% за квартал. Биткоин нервно курит.',
+    sub: '📉 Биткоин заплакал'
+  },
+  {
+    emoji: '🛒💩',
+    text: 'Интернет-магазин говна существует. Вы здесь. Добро пожаловать.',
+    sub: '👁️ вы дочитали'
+  }
+];
+
+const tickerPhrases = [
+  '💩 Свежая поставка от бегемота!',
+  '🦛 Сертифицировано ветеринаром!',
+  '✨ АКЦИЯ: 2 говна по цене 2!',
+  '🎁 Бесплатная подарочная упаковка!',
+  '📦 Доставка в коробке без запаха... почти!',
+  '⭐ Рейтинг 5/5 по версии Говно-Ревью!',
+  '🌿 100% органика, без ГМО!',
+  '🏆 Лучший магазин говна 2025 года!',
+  '💩 Свежая поставка от бегемота!',
+  '🦛 Сертифицировано ветеринаром!',
+  '✨ АКЦИЯ: 2 говна по цене 2!',
+  '🎁 Бесплатная подарочная упаковка!',
+  '📦 Доставка в коробке без запаха... почти!',
+  '⭐ Рейтинг 5/5 по версии Говно-Ревью!',
+  '🌿 100% органика, без ГМО!',
+  '🏆 Лучший магазин говна 2025 года!',
+];
+
+let cart = [];
+
+// FLOATIES
+function initFloaties() {
+  const f = document.getElementById('floaties');
+  const emojis = ['💩','🦛','✨','💫','🎁','⭐'];
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (1.2 + Math.random() * 2.5) + 'rem';
+    el.style.animationDuration = (10 + Math.random() * 18) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    f.appendChild(el);
+  }
+}
+
+// TICKER
+function initTicker() {
+  const t = document.getElementById('ticker');
+  tickerPhrases.forEach(p => {
+    const s = document.createElement('span');
+    s.textContent = p;
+    t.appendChild(s);
+  });
+}
+
+// RENDER PRODUCTS
+function renderProducts() {
+  const g = document.getElementById('grid');
+  g.innerHTML = products.map(p => `
+    <div class="card" onclick="addToCart(${p.id}, event)">
+      <div class="card-emoji">${p.emoji}</div>
+      <div class="card-body">
+        <div class="card-meme">${p.meme}</div>
+        <div class="stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <span class="price">${p.price} ₽</span>
+          <button class="buy-btn" id="btn${p.id}" onclick="addToCart(${p.id}, event)">В корзину</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// RENDER MEMES
+function renderMemes() {
+  const g = document.getElementById('memesGrid');
+  g.innerHTML = memes.map(m => `
+    <div class="meme-card">
+      <div class="meme-big">${m.emoji}</div>
+      <div class="meme-text">${m.text}</div>
+      <div class="meme-sub">${m.sub}</div>
+    </div>
+  `).join('');
+}
+
+// CART
+function addToCart(id, e) {
+  e && e.stopPropagation();
+  const prod = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...prod, qty: 1 });
+  }
+  updateBadge();
+  showToast(`✅ ${prod.emoji} Добавлено в корзину!`);
+
+  const btn = document.getElementById('btn' + id);
+  if (btn) {
+    btn.textContent = '✓ Добавлено!';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = 'В корзину';
+      btn.classList.remove('added');
+    }, 1400);
+  }
+}
+
+function updateBadge() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function openCart() {
+  const modal = document.getElementById('cartModal');
+  const content = document.getElementById('cartContent');
+
+  if (cart.length === 0) {
+    content.innerHTML = `
+      <h2>🛒 Ваша корзина</h2>
+      <p class="empty-note" style="margin-top:16px">Корзина пуста... <br>Бегемот плачет 🦛😢</p>
+      <button class="btn-cancel" onclick="closeCart()" style="width:100%; margin-top:16px">Закрыть</button>
+    `;
+  } else {
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const items = cart.map(c => `
+      <div class="modal-item">
+        <span>${c.emoji} ${c.name} × ${c.qty}</span>
+        <span class="price" style="font-size:1rem">${c.price * c.qty} ₽</span>
+      </div>
+    `).join('');
+
+    content.innerHTML = `
+      <h2>🛒 Ваша корзина</h2>
+      <p>Отличный выбор! Бегемот гордится вами.</p>
+      <div class="modal-items">${items}</div>
+      <div class="modal-total">
+        <span>Итого:</span>
+        <span class="price">${total} ₽</span>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeCart()">Передумал</button>
+        <button class="btn-checkout" onclick="checkout()">Оплатить 💳</button>
+      </div>
+    `;
+  }
+
+  modal.classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function checkout() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  closeCart();
+  document.getElementById('successText').textContent =
+    `Заказ на ${total} ₽ (${count} шт.) успешно оформлен! 🦛 Свежее говно уже упаковывается в эко-коробку с ароматом ванили. Доставка 3–5 рабочих бегемотов.`;
+  document.getElementById('successModal').classList.add('open');
+  cart = [];
+  updateBadge();
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  showToast('🦛 Спасибо за покупку! Вы — легенда!');
+}
+
+// Close modal on overlay click
+document.getElementById('cartModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCart();
+});
+document.getElementById('successModal').addEventListener('click', function(e) {
+  if (e.target === this) closeSuccess();
+});
+
+// TOAST
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('out');
+    setTimeout(() => toast.remove(), 300);
+  }, 2400);
+}
+
+// INIT
+initFloaties();
+initTicker();
+renderProducts();
+renderMemes();
+
+// Easter egg: konami code
+let konamiSeq = [];
+const konamiCode = [38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown', e => {
+  konamiSeq.push(e.keyCode);
+  konamiSeq = konamiSeq.slice(-10);
+  if (JSON.stringify(konamiSeq) === JSON.stringify(konamiCode)) {
+    showToast('🦛💩 УЛЬТРА РЕЖИМ АКТИВИРОВАН! Бегемот в восторге!');
+    document.body.style.filter = 'hue-rotate(180deg)';
+    setTimeout(() => document.body.style.filter = '', 3000);
+  }
+});
+</script>
+</body>
+</html>
